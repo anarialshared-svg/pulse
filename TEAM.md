@@ -10,7 +10,9 @@ Merchant crypto payments: a merchant creates a request, shares a link or QR code
 | Junaid (2) | Merchant pages: /register, /create, /dashboard | ✅ Done. Connected to the real contract |
 | Ali (3) | Checkout /pay/:id, MetaMask, shared code, integration | ✅ Done. All parts merged into main |
 
-Next: everyone runs the full test in SETUP.md (Part D), then writes up their part for the presentation.
+Tested end to end on Sepolia (29 Nov 2026): register (shop "PakFurnish"), create payment, customer pays from a separate wallet, dashboard revenue, refund. All passed.
+
+Next: each member writes up their part for the presentation.
 
 ## Setup
 
