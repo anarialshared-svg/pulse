@@ -121,6 +121,11 @@ export default function Checkout() {
             <p>Install <a href="https://metamask.io/download/" target="_blank" rel="noreferrer">MetaMask</a> to pay, then refresh this page.</p>
           ) : !account ? (
             <button onClick={connect} disabled={connecting}>{connecting ? "Connecting..." : "Connect wallet to pay"}</button>
+          ) : account.toLowerCase() === payment.merchant.toLowerCase() ? (
+            <p className="error">
+              You're connected as the merchant who created this request. Switch to a different
+              (customer) account in MetaMask to pay it.
+            </p>
           ) : (
             <>
               <p>Your balance: <strong>{balance === null ? "..." : formatAmount(balance)} {TOKEN_SYMBOL}</strong></p>
