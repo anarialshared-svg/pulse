@@ -87,3 +87,31 @@ tr:hover td { background: rgba(255, 210, 31, 0.08); }
 td button { padding: 6px 14px; font-size: 12px; }
 
 
+
+/* ---- Added by Ali (Member 3): wallet button, status badges, checkout ---- */
+.nav-spacer { flex: 1; }
+.wallet-area { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.wallet-button { padding: 8px 18px; font-size: 12px; }
+.wallet-pill {
+  color: white; text-decoration: none; font-size: 13px; font-weight: 700;
+  padding: 7px 16px; border: 1.5px solid var(--yellow); border-radius: 999px;
+}
+.wallet-pill.connected { background: rgba(255, 210, 31, 0.15); }
+.wallet-error { color: #ffb3b3; max-width: 260px; text-align: right; }
+
+a { color: var(--yellow); font-weight: 700; }
+button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.badge {
+  display: inline-block; padding: 3px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 800; text-transform: uppercase; color: #1c1c1c;
+}
+.badge.pending { background: #ffd21f; }
+.badge.paid { background: #7ee08a; }
+.badge.refunded { background: #cfd3dc; }
+.badge.failed { background: #ff8a8a; }
+
+.big-amount { font-size: 44px; font-weight: 800; color: white; margin: 8px 0; }
+.checkout-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 18px 0; }
+.step { color: var(--yellow); }
+.error { color: #fff; background: rgba(0, 0, 0, 0.25); padding: 8px 14px; border-radius: 10px; }
