@@ -1,7 +1,7 @@
 // Shared blockchain helpers (owner: Ali, Member 3).
 // Every page uses these to talk to MetaMask and to Abdullah's contracts.
 // Addresses and ABIs come from deployment.json, which Abdullah's deploy script writes.
-import { BrowserProvider, Contract, JsonRpcProvider, formatUnits, parseUnits } from "ethers";
+import { BrowserProvider, Contract, Interface, JsonRpcProvider, formatUnits, parseUnits } from "ethers";
 import deployment from "./deployment.json";
 
 export const CHAIN_ID = deployment.chainId; // 11155111 = Sepolia
@@ -100,13 +100,35 @@ const CONTRACT_ERRORS = {
   ERC20InsufficientAllowance: "The token approval was too small.",
 };
 
+// MetaMask sometimes hides the contract's error data inside nested fields,
+// so ethers can't name it. Look for it and decode it with both contracts' ABIs.
+const ERROR_INTERFACES = [new Interface(deployment.payments.abi), new Interface(deployment.token.abi)];
+function findRevertName(err) {
+  if (err?.revert?.name) return err.revert.name;
+  const candidates = [err?.data, err?.info?.error?.data, err?.info?.error?.data?.data, err?.error?.data, err?.error?.data?.data];
+  for (const data of candidates) {
+    if (typeof data !== "string" || !data.startsWith("0x") || data.length < 10) continue;
+    for (const iface of ERROR_INTERFACES) {
+      try {
+        const parsed = iface.parseError(data);
+        if (parsed) return parsed.name;
+      } catch { /* not this contract's error */ }
+    }
+  }
+  return null;
+}
+
 // Turns any wallet or contract error into a short message for the screen.
 export function friendlyError(err) {
   if (err?.code === "ACTION_REJECTED" || err?.code === 4001) return "You rejected the request in MetaMask.";
-  const name = err?.revert?.name;
+  const name = findRevertName(err);
   if (name && CONTRACT_ERRORS[name]) return CONTRACT_ERRORS[name];
   if (err?.code === "INSUFFICIENT_FUNDS" || /insufficient funds/i.test(err?.message || "")) {
     return "Not enough Sepolia ETH to pay the network fee. Get some free from a Sepolia faucet.";
   }
-  return err?.shortMessage || err?.message || "Something went wrong.";
+  const message = err?.shortMessage || err?.message || "Something went wrong.";
+  // Unknown error: show its 4-byte code so the team can look it up.
+  const raw = [err?.data, err?.info?.error?.data, err?.info?.error?.data?.data]
+    .find((d) => typeof d === "string" && d.startsWith("0x") && d.length >= 10);
+  return raw ? `${message} [code ${raw.slice(0, 10)}]` : message;
 }
