@@ -21,6 +21,11 @@ export default function CreatePayment() {
     if (!(Number(amount) > 0)) return setStatus("Amount must be above zero.");
     try {
       setCreated(null); setCopied(false);
+      // Check first, so the merchant gets a clear message instead of a failed transaction.
+      setStatus("Checking your wallet...");
+      if (!(await contracts.payments.isRegistered(account))) {
+        return setStatus("Failed: Register this wallet as a merchant first.");
+      }
       setStatus("Confirm in MetaMask...");
       const tx = await contracts.payments.createPayment(parseAmount(amount));
       setStatus("Waiting for the blockchain to confirm...");
