@@ -1,13 +1,39 @@
 {
   "chainId": 11155111,
+  "deployBlock": 12276474,
   "token": {
-    "address": "0xD28401263b2736d7D85eC742d3d8CcdB4027e07F",
+    "address": "0xF41db777B427652790ed34131D9de6651e4f9bCa",
     "abi": [
       {
         "type": "constructor",
         "stateMutability": "undefined",
         "payable": false,
         "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ECDSAInvalidSignature",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ECDSAInvalidSignatureLength",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "length"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "ECDSAInvalidSignatureS",
+        "inputs": [
+          {
+            "type": "bytes32",
+            "name": "s"
+          }
+        ]
       },
       {
         "type": "error",
@@ -86,6 +112,64 @@
         ]
       },
       {
+        "type": "error",
+        "name": "ERC2612ExpiredSignature",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "deadline"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "ERC2612InvalidSigner",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "signer"
+          },
+          {
+            "type": "address",
+            "name": "owner"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "InvalidAccountNonce",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "account"
+          },
+          {
+            "type": "uint256",
+            "name": "currentNonce"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "InvalidShortString",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "MintTooLarge",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "StringTooLong",
+        "inputs": [
+          {
+            "type": "string",
+            "name": "str"
+          }
+        ]
+      },
+      {
         "type": "event",
         "anonymous": false,
         "name": "Approval",
@@ -110,6 +194,12 @@
       {
         "type": "event",
         "anonymous": false,
+        "name": "EIP712DomainChanged",
+        "inputs": []
+      },
+      {
+        "type": "event",
+        "anonymous": false,
         "name": "Transfer",
         "inputs": [
           {
@@ -126,6 +216,34 @@
             "type": "uint256",
             "name": "value",
             "indexed": false
+          }
+        ]
+      },
+      {
+        "type": "function",
+        "name": "DOMAIN_SEPARATOR",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "bytes32",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "type": "function",
+        "name": "MAX_MINT",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
           }
         ]
       },
@@ -209,6 +327,44 @@
       },
       {
         "type": "function",
+        "name": "eip712Domain",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "bytes1",
+            "name": "fields"
+          },
+          {
+            "type": "string",
+            "name": "name"
+          },
+          {
+            "type": "string",
+            "name": "version"
+          },
+          {
+            "type": "uint256",
+            "name": "chainId"
+          },
+          {
+            "type": "address",
+            "name": "verifyingContract"
+          },
+          {
+            "type": "bytes32",
+            "name": "salt"
+          },
+          {
+            "type": "uint256[]",
+            "name": "extensions"
+          }
+        ]
+      },
+      {
+        "type": "function",
         "name": "mint",
         "constant": false,
         "payable": false,
@@ -237,6 +393,62 @@
             "name": ""
           }
         ]
+      },
+      {
+        "type": "function",
+        "name": "nonces",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [
+          {
+            "type": "address",
+            "name": "owner"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "type": "function",
+        "name": "permit",
+        "constant": false,
+        "payable": false,
+        "inputs": [
+          {
+            "type": "address",
+            "name": "owner"
+          },
+          {
+            "type": "address",
+            "name": "spender"
+          },
+          {
+            "type": "uint256",
+            "name": "value"
+          },
+          {
+            "type": "uint256",
+            "name": "deadline"
+          },
+          {
+            "type": "uint8",
+            "name": "v"
+          },
+          {
+            "type": "bytes32",
+            "name": "r"
+          },
+          {
+            "type": "bytes32",
+            "name": "s"
+          }
+        ],
+        "outputs": []
       },
       {
         "type": "function",
@@ -317,7 +529,7 @@
     ]
   },
   "payments": {
-    "address": "0x5884aB66cc61EA06088007891Aab217349b28982",
+    "address": "0xd8C8F3e30005351C05CC81F5B5538d7a6450a2c9",
     "abi": [
       {
         "type": "constructor",
@@ -327,6 +539,10 @@
           {
             "type": "address",
             "name": "tokenAddress"
+          },
+          {
+            "type": "uint256",
+            "name": "releaseDelay_"
           }
         ]
       },
@@ -337,12 +553,62 @@
       },
       {
         "type": "error",
+        "name": "BadDelay",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "DescriptionTooLong",
+        "inputs": []
+      },
+      {
+        "type": "error",
         "name": "EmptyName",
         "inputs": []
       },
       {
         "type": "error",
+        "name": "EnforcedPause",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ExpectedPause",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "Expired",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "FeeTooHigh",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "MerchantCannotPay",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "NotDisputed",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "NotInEscrow",
+        "inputs": []
+      },
+      {
+        "type": "error",
         "name": "NotPaid",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "NotPaymentCustomer",
         "inputs": []
       },
       {
@@ -362,6 +628,41 @@
       },
       {
         "type": "error",
+        "name": "NotShipped",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "OwnableInvalidOwner",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "owner"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "OwnableUnauthorizedAccount",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "account"
+          }
+        ]
+      },
+      {
+        "type": "error",
+        "name": "ReentrancyGuardReentrantCall",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "RefundTooLarge",
+        "inputs": []
+      },
+      {
+        "type": "error",
         "name": "SafeERC20FailedOperation",
         "inputs": [
           {
@@ -372,13 +673,79 @@
       },
       {
         "type": "error",
+        "name": "TooEarly",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "TooLate",
+        "inputs": []
+      },
+      {
+        "type": "error",
         "name": "UnknownPayment",
+        "inputs": []
+      },
+      {
+        "type": "error",
+        "name": "ZeroAddress",
         "inputs": []
       },
       {
         "type": "error",
         "name": "ZeroAmount",
         "inputs": []
+      },
+      {
+        "type": "event",
+        "anonymous": false,
+        "name": "DisputeOpened",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "id",
+            "indexed": true
+          },
+          {
+            "type": "address",
+            "name": "customer",
+            "indexed": true
+          }
+        ]
+      },
+      {
+        "type": "event",
+        "anonymous": false,
+        "name": "DisputeResolved",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "id",
+            "indexed": true
+          },
+          {
+            "type": "bool",
+            "name": "refundedToCustomer",
+            "indexed": false
+          }
+        ]
+      },
+      {
+        "type": "event",
+        "anonymous": false,
+        "name": "FeeChanged",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "feeBps",
+            "indexed": false
+          },
+          {
+            "type": "address",
+            "name": "recipient",
+            "indexed": false
+          }
+        ]
       },
       {
         "type": "event",
@@ -394,6 +761,64 @@
             "type": "string",
             "name": "name",
             "indexed": false
+          }
+        ]
+      },
+      {
+        "type": "event",
+        "anonymous": false,
+        "name": "MerchantRenamed",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "merchant",
+            "indexed": true
+          },
+          {
+            "type": "string",
+            "name": "name",
+            "indexed": false
+          }
+        ]
+      },
+      {
+        "type": "event",
+        "anonymous": false,
+        "name": "OwnershipTransferred",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "previousOwner",
+            "indexed": true
+          },
+          {
+            "type": "address",
+            "name": "newOwner",
+            "indexed": true
+          }
+        ]
+      },
+      {
+        "type": "event",
+        "anonymous": false,
+        "name": "Paused",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "account",
+            "indexed": false
+          }
+        ]
+      },
+      {
+        "type": "event",
+        "anonymous": false,
+        "name": "PaymentCancelled",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "id",
+            "indexed": true
           }
         ]
       },
@@ -464,6 +889,169 @@
         ]
       },
       {
+        "type": "event",
+        "anonymous": false,
+        "name": "PaymentReleased",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "id",
+            "indexed": true
+          },
+          {
+            "type": "address",
+            "name": "merchant",
+            "indexed": true
+          },
+          {
+            "type": "uint256",
+            "name": "merchantAmount",
+            "indexed": false
+          },
+          {
+            "type": "uint256",
+            "name": "fee",
+            "indexed": false
+          }
+        ]
+      },
+      {
+        "type": "event",
+        "anonymous": false,
+        "name": "PaymentShipped",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "id",
+            "indexed": true
+          },
+          {
+            "type": "uint256",
+            "name": "claimableAt",
+            "indexed": false
+          }
+        ]
+      },
+      {
+        "type": "event",
+        "anonymous": false,
+        "name": "ReleaseDelayChanged",
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "releaseDelay",
+            "indexed": false
+          }
+        ]
+      },
+      {
+        "type": "event",
+        "anonymous": false,
+        "name": "Unpaused",
+        "inputs": [
+          {
+            "type": "address",
+            "name": "account",
+            "indexed": false
+          }
+        ]
+      },
+      {
+        "type": "function",
+        "name": "MAX_DESCRIPTION",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "type": "function",
+        "name": "MAX_FEE_BPS",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "type": "function",
+        "name": "MAX_RELEASE_DELAY",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "type": "function",
+        "name": "MIN_RELEASE_DELAY",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "type": "function",
+        "name": "cancel",
+        "constant": false,
+        "payable": false,
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "id"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "type": "function",
+        "name": "claimAfterTimeout",
+        "constant": false,
+        "payable": false,
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "id"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "type": "function",
+        "name": "confirmDelivery",
+        "constant": false,
+        "payable": false,
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "id"
+          }
+        ],
+        "outputs": []
+      },
+      {
         "type": "function",
         "name": "createPayment",
         "constant": false,
@@ -472,12 +1060,67 @@
           {
             "type": "uint256",
             "name": "amount"
+          },
+          {
+            "type": "string",
+            "name": "description"
+          },
+          {
+            "type": "uint256",
+            "name": "expiresIn"
           }
         ],
         "outputs": [
           {
             "type": "uint256",
             "name": "id"
+          }
+        ]
+      },
+      {
+        "type": "function",
+        "name": "feeBps",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "type": "function",
+        "name": "feeRecipient",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "address",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "type": "function",
+        "name": "getCustomerPayments",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [
+          {
+            "type": "address",
+            "name": "customer"
+          }
+        ],
+        "outputs": [
+          {
+            "type": "uint256[]",
+            "name": ""
           }
         ]
       },
@@ -544,6 +1187,38 @@
               {
                 "type": "uint256",
                 "name": "paidAt"
+              },
+              {
+                "type": "uint256",
+                "name": "expiresAt"
+              },
+              {
+                "type": "uint256",
+                "name": "shippedAt"
+              },
+              {
+                "type": "uint256",
+                "name": "claimableAt"
+              },
+              {
+                "type": "uint256",
+                "name": "releasedAt"
+              },
+              {
+                "type": "uint256",
+                "name": "refunded"
+              },
+              {
+                "type": "uint256",
+                "name": "merchantNet"
+              },
+              {
+                "type": "uint256",
+                "name": "feeBps"
+              },
+              {
+                "type": "string",
+                "name": "description"
               }
             ]
           }
@@ -570,6 +1245,19 @@
       },
       {
         "type": "function",
+        "name": "markShipped",
+        "constant": false,
+        "payable": false,
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "id"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "type": "function",
         "name": "merchantNames",
         "constant": true,
         "stateMutability": "view",
@@ -589,6 +1277,55 @@
       },
       {
         "type": "function",
+        "name": "openDispute",
+        "constant": false,
+        "payable": false,
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "id"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "type": "function",
+        "name": "owner",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "address",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "type": "function",
+        "name": "pause",
+        "constant": false,
+        "payable": false,
+        "inputs": [],
+        "outputs": []
+      },
+      {
+        "type": "function",
+        "name": "paused",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "bool",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "type": "function",
         "name": "pay",
         "constant": false,
         "payable": false,
@@ -602,6 +1339,49 @@
       },
       {
         "type": "function",
+        "name": "payWithPermit",
+        "constant": false,
+        "payable": false,
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "id"
+          },
+          {
+            "type": "uint256",
+            "name": "deadline"
+          },
+          {
+            "type": "uint8",
+            "name": "v"
+          },
+          {
+            "type": "bytes32",
+            "name": "r"
+          },
+          {
+            "type": "bytes32",
+            "name": "s"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "type": "function",
+        "name": "paymentCount",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "type": "function",
         "name": "refund",
         "constant": false,
         "payable": false,
@@ -609,6 +1389,10 @@
           {
             "type": "uint256",
             "name": "id"
+          },
+          {
+            "type": "uint256",
+            "name": "amount"
           }
         ],
         "outputs": []
@@ -628,6 +1412,75 @@
       },
       {
         "type": "function",
+        "name": "releaseDelay",
+        "constant": true,
+        "stateMutability": "view",
+        "payable": false,
+        "inputs": [],
+        "outputs": [
+          {
+            "type": "uint256",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "type": "function",
+        "name": "renounceOwnership",
+        "constant": false,
+        "payable": false,
+        "inputs": [],
+        "outputs": []
+      },
+      {
+        "type": "function",
+        "name": "resolveDispute",
+        "constant": false,
+        "payable": false,
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "id"
+          },
+          {
+            "type": "bool",
+            "name": "refundCustomer"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "type": "function",
+        "name": "setFee",
+        "constant": false,
+        "payable": false,
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "newFeeBps"
+          },
+          {
+            "type": "address",
+            "name": "recipient"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "type": "function",
+        "name": "setReleaseDelay",
+        "constant": false,
+        "payable": false,
+        "inputs": [
+          {
+            "type": "uint256",
+            "name": "newDelay"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "type": "function",
         "name": "token",
         "constant": true,
         "stateMutability": "view",
@@ -639,6 +1492,40 @@
             "name": ""
           }
         ]
+      },
+      {
+        "type": "function",
+        "name": "transferOwnership",
+        "constant": false,
+        "payable": false,
+        "inputs": [
+          {
+            "type": "address",
+            "name": "newOwner"
+          }
+        ],
+        "outputs": []
+      },
+      {
+        "type": "function",
+        "name": "unpause",
+        "constant": false,
+        "payable": false,
+        "inputs": [],
+        "outputs": []
+      },
+      {
+        "type": "function",
+        "name": "updateMerchantName",
+        "constant": false,
+        "payable": false,
+        "inputs": [
+          {
+            "type": "string",
+            "name": "name"
+          }
+        ],
+        "outputs": []
       }
     ]
   }
