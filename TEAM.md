@@ -52,15 +52,17 @@ Branch history: `abdullah-contracts` = Abdullah's commits. `junaid-merchant` = A
 - pUSD has 18 decimals: use parseAmount and formatAmount.
 - After createPayment, read the new ID from the PaymentCreated event.
 - Link and QR contain only the payment ID. Read amount and merchant with getPayment(id).
-- Pay: token.approve(paymentsAddress, amount), wait, then payments.pay(id).
-- Refund: the merchant approves the amount, waits, then calls payments.refund(id).
-- Status: 0 Pending, 1 Paid, 2 Refunded. "Failed" is shown on screen only.
-- Dashboard: getMerchantPayments(address), then getPayment(id). Revenue counts Paid only.
+- Pay: sign a permit and call payWithPermit(id, deadline, v, r, s) (one transaction). Fallback: token.approve, wait, then payments.pay(id).
+- Refund: refund(id, amount), full or partial. In escrow no approval is needed; after release the merchant approves first.
+- Status: 0 Pending, 1 Paid (in escrow), 2 Refunded, 3 Shipped, 4 Released, 5 Cancelled, 6 Disputed. "Expired" and "Failed" are shown on screen only.
+- Escrow: pay puts the money in the contract. Merchant markShipped(id); customer confirmDelivery(id), or merchant claimAfterTimeout(id) after the waiting period. Customer openDispute(id); owner resolveDispute(id, refundCustomer).
+- Dashboard: getMerchantPayments(address), then getPayment(id). Revenue = sum of merchantNet (money released to the merchant, minus later refunds). "Held in escrow" is shown separately.
+- Customer history: getCustomerPayments(address).
 - Verification: show a link to https://sepolia.etherscan.io/tx/<hash>
 - Test money: anyone can call token.mint(address, amount). The checkout page has a "Get 1000 test pUSD" button. Gas needs free Sepolia ETH.
 
 ## Rules
 
-- Do not commit a deployment.json from a local deploy.
+- Do not commit a deployment.json from a local deploy. (A deployment.json from the Sepolia deploy is the one to commit.)
 - Ask Abdullah before changing contracts/.
 - Before pushing to main: pull main first (GitHub Desktop: Fetch origin, then Pull).

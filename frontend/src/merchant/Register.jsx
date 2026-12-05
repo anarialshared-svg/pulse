@@ -12,6 +12,7 @@ export default function Register() {
   const [checking, setChecking] = useState(true);
   const [status, setStatus] = useState("");
   const [txHash, setTxHash] = useState("");
+  const [newName, setNewName] = useState(""); // for renaming the shop
 
   // Runs when the wallet connects: is this wallet already registered?
   useEffect(() => {
@@ -39,6 +40,24 @@ export default function Register() {
     }
   }
 
+  // Registered merchants can change their shop name.
+  async function handleRename(e) {
+    e.preventDefault();
+    if (!newName.trim()) return setStatus("Please enter a shop name.");
+    try {
+      setStatus("Confirm in MetaMask...");
+      const tx = await contracts.payments.updateMerchantName(newName.trim());
+      setTxHash(tx.hash);
+      setStatus("Waiting for the blockchain to confirm...");
+      await tx.wait();
+      setShopName(newName.trim());
+      setNewName("");
+      setStatus("Shop name updated.");
+    } catch (err) {
+      setStatus("Failed: " + friendlyError(err));
+    }
+  }
+
   if (!account) return <NeedWallet title="Register as a merchant" />;
   if (checking) return <div><h2>Register as a merchant</h2><p>Checking your wallet...</p></div>;
 
@@ -48,8 +67,14 @@ export default function Register() {
         <h2>You're registered ✅</h2>
         <p><strong>Shop:</strong> {shopName}</p>
         <p><strong>Wallet:</strong> {account}</p>
-        {txHash && <p><a href={txLink(txHash)} target="_blank" rel="noreferrer">View registration on Etherscan</a></p>}
-        <p><Link to="/create">Create your first payment request →</Link></p>
+        {txHash && <p><a href={txLink(txHash)} target="_blank" rel="noreferrer">View on Etherscan</a></p>}
+        <p><Link to="/create">Create a payment request →</Link></p>
+        <form onSubmit={handleRename}>
+          <h3>Change shop name</h3>
+          <input placeholder="New shop name" value={newName} onChange={(e) => setNewName(e.target.value)} />
+          <button type="submit" disabled={status.startsWith("Confirm") || status.startsWith("Waiting")}>Save</button>
+          <p>{status}</p>
+        </form>
       </div>
     );
   }

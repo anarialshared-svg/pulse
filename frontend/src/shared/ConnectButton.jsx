@@ -1,5 +1,6 @@
 // "Connect wallet" button for the top bar (owner: Ali, Member 3).
 import { useWallet } from "./WalletContext";
+import AddTokenButton from "./AddTokenButton";
 import { shortAddress, hasMetaMask } from "./wallet";
 
 export default function ConnectButton() {
@@ -12,7 +13,14 @@ export default function ConnectButton() {
       </a>
     );
   }
-  if (account) return <span className="wallet-pill connected" title={account}>{shortAddress(account)}</span>;
+  if (account) {
+    return (
+      <span className="wallet-row">
+        <AddTokenButton small />
+        <span className="wallet-pill connected" title={account}>{shortAddress(account)}</span>
+      </span>
+    );
+  }
 
   return (
     <span className="wallet-area">

@@ -115,3 +115,41 @@ button:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
 .checkout-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 18px 0; }
 .step { color: var(--yellow); }
 .error { color: #fff; background: rgba(0, 0, 0, 0.25); padding: 8px 14px; border-radius: 10px; }
+
+/* ---- Escrow, history, receipt, admin (escrow-upgrade) ---- */
+.wallet-row { display: flex; align-items: center; gap: 8px; }
+.add-token { display: inline-flex; flex-direction: column; gap: 4px; }
+.badge.paid { background: #7ee08a; }
+.badge.shipped { background: #8ecbff; }
+.badge.released { background: #3fc46a; }
+.badge.cancelled, .badge.expired { background: #cfd3dc; }
+.badge.disputed { background: #ff8a8a; }
+.muted { color: rgba(255, 255, 255, 0.75); font-size: 12px; font-weight: 600; }
+.hint { font-size: 14px; }
+.description { font-style: italic; }
+.escrow-box {
+  margin: 12px 0; padding: 14px 18px; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.2); border: 1.5px solid var(--yellow);
+}
+.button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+button.secondary { background: transparent; }
+td.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.refund-box { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; width: 100%; }
+.refund-box input { min-width: 100px; padding: 6px 12px; font-size: 13px; }
+tr.just-paid td { background: rgba(126, 224, 138, 0.18); }
+select {
+  padding: 13px 18px; font-size: 15px; border-radius: 999px; border: 2px solid transparent;
+  background: white; color: #1c1c1c;
+}
+label.check { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+label.check input { flex: none; min-width: 0; width: 18px; height: 18px; }
+.receipt th { width: 140px; }
+.timeline li { margin: 6px 0; font-weight: 600; }
+
+/* Printing a receipt: plain black on white */
+@media print {
+  nav, .no-print { display: none !important; }
+  nav + div { background: white !important; color: black !important; box-shadow: none !important; margin: 0 !important; }
+  h2, h3, p, th, td, li, a { color: black !important; }
+  table { background: white !important; }
+}
