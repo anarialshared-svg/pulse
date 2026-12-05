@@ -24,28 +24,33 @@ Branch: `escrow-upgrade`. `main` is untouched and still works with the old contr
 | QR code opens the MetaMask phone app | Create payment | No |
 | Etherscan verification of both contracts | `contracts/` | No |
 
-Because the contracts changed, the website on this branch only works **after the new contracts are deployed** and the new `deployment.json` is committed. Old test payments stay on the old contract, merchants register again, and everyone mints new test pUSD (the token is new too, because it now supports permit).
+The new contracts were deployed to Sepolia and verified on Etherscan on 5 Dec 2026 (addresses in README.md). Old test payments stay on the old contract, merchants register again, and everyone mints new test pUSD (the token is new too, because it now supports permit).
 
-## Steps (Abdullah, in `contracts/`)
+## How it was deployed (in `contracts/`, Command Prompt)
 
-1. Pull the branch: GitHub Desktop → Current branch → `escrow-upgrade`.
+1. GitHub Desktop → Current branch → `escrow-upgrade`.
 2. `npm install`
 3. `npx hardhat test` should show all tests passing.
-4. Deploy. For the presentation, a 5-minute waiting period lets you demo "Claim payment" (PowerShell):
+4. Save the network and the admin wallet's key in Hardhat's encrypted keystore (it asks the keystore password first, then the value):
 
-       $env:RELEASE_DELAY=300; npx hardhat run scripts/deploy.ts --network sepolia
+       npx hardhat keystore set SEPOLIA_RPC_URL
+       npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+
+5. Deploy. A 5-minute waiting period lets you demo "Claim payment" (Command Prompt; in PowerShell use `$env:RELEASE_DELAY=300`):
+
+       set RELEASE_DELAY=300
+       npx hardhat run scripts/deploy.ts --network sepolia
 
    Leave `RELEASE_DELAY` out for the normal 7 days. The admin can change it later on `/admin`.
-5. Verify on Etherscan (needs a free Etherscan API key; the deploy script prints these commands):
+6. Verify on Etherscan (needs a free Etherscan API key; the deploy script prints these commands):
 
        npx hardhat keystore set ETHERSCAN_API_KEY
        npx hardhat verify --network sepolia <pUSD address>
        npx hardhat verify --network sepolia <PulsePayments address> <pUSD address> <release delay>
 
-6. Commit `frontend/src/shared/deployment.json` (from this Sepolia deploy) to `escrow-upgrade` and push.
-7. Update the addresses in README.md.
+7. Commit `frontend/src/shared/deployment.json` (from this Sepolia deploy) and update the addresses in README.md.
 
-The wallet that deploys becomes the **Pulse admin**: only it can open `/admin`.
+The wallet that deploys becomes the **Pulse admin**: only it can use `/admin`. Here that is the MetaMask account "Pulse Admin".
 
 ## Test it (everyone)
 

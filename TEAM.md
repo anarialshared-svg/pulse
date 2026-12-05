@@ -64,5 +64,5 @@ Branch history: `abdullah-contracts` = Abdullah's commits. `junaid-merchant` = A
 ## Rules
 
 - Do not commit a deployment.json from a local deploy. (A deployment.json from the Sepolia deploy is the one to commit.)
-- Ask Abdullah before changing contracts/.
+- Ali maintains the whole project, contracts included (from 5 Dec 2026).
 - Before pushing to main: pull main first (GitHub Desktop: Fetch origin, then Pull).

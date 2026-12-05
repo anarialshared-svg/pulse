@@ -48,7 +48,13 @@ React (Vite), React Router, Ethers.js v6, qrcode.react, Solidity 0.8, Hardhat 3,
 
 ## Deployed contracts (Sepolia)
 
-These are the addresses of the first version (direct payments, no escrow). The escrow version needs a new deployment: see [UPGRADE.md](UPGRADE.md).
+Escrow version, deployed 5 Dec 2026 and verified on Etherscan:
 
-- pUSD token: [`0xD28401263b2736d7D85eC742d3d8CcdB4027e07F`](https://sepolia.etherscan.io/address/0xD28401263b2736d7D85eC742d3d8CcdB4027e07F)
-- PulsePayments: [`0x5884aB66cc61EA06088007891Aab217349b28982`](https://sepolia.etherscan.io/address/0x5884aB66cc61EA06088007891Aab217349b28982)
+- pUSD token: [`0xF41db777B427652790ed34131D9de6651e4f9bCa`](https://sepolia.etherscan.io/address/0xF41db777B427652790ed34131D9de6651e4f9bCa#code)
+- PulsePayments: [`0xd8C8F3e30005351C05CC81F5B5538d7a6450a2c9`](https://sepolia.etherscan.io/address/0xd8C8F3e30005351C05CC81F5B5538d7a6450a2c9#code)
+- Escrow waiting period: 5 minutes (for demos; the admin can change it on `/admin`)
+
+First version (direct payments, no escrow), no longer used by the website:
+
+- pUSD token: `0xD28401263b2736d7D85eC742d3d8CcdB4027e07F`
+- PulsePayments: `0x5884aB66cc61EA06088007891Aab217349b28982`
