@@ -10,17 +10,17 @@ import * as Contracts from "./index.js";
 
 declare module "@nomicfoundation/hardhat-ethers/types" {
   interface HardhatEthersHelpers extends HardhatEthersHelpersBase {
-  getContractFactory(name: 'PulseUSD', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.PulseUSD__factory>
-getContractFactory(name: 'PulsePayments', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.PulsePayments__factory>
+  getContractFactory(name: 'PulsePayments', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.PulsePayments__factory>
+getContractFactory(name: 'PulseUSD', signerOrOptions?: ethers.Signer | FactoryOptions): Promise<Contracts.PulseUSD__factory>
 
-  getContractAt(name: 'PulseUSD', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.PulseUSD>
-getContractAt(name: 'PulsePayments', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.PulsePayments>
+  getContractAt(name: 'PulsePayments', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.PulsePayments>
+getContractAt(name: 'PulseUSD', address: string | ethers.Addressable, signer?: ethers.Signer): Promise<Contracts.PulseUSD>
 
-  deployContract(name: 'PulseUSD', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PulseUSD>
-deployContract(name: 'PulsePayments', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PulsePayments>
+  deployContract(name: 'PulsePayments', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PulsePayments>
+deployContract(name: 'PulseUSD', signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PulseUSD>
 
-  deployContract(name: 'PulseUSD', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PulseUSD>
-deployContract(name: 'PulsePayments', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PulsePayments>
+  deployContract(name: 'PulsePayments', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PulsePayments>
+deployContract(name: 'PulseUSD', args: any[], signerOrOptions?: ethers.Signer | DeployContractOptions): Promise<Contracts.PulseUSD>
 
     // default types
     getContractFactory(

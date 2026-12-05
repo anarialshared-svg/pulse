@@ -6,43 +6,177 @@ import type { TypedContractEvent, TypedDeferredTopicFilter, TypedEventLog, Typed
   
 export declare namespace PulsePayments {
       
-    export type PaymentStruct = {id: BigNumberish, merchant: AddressLike, customer: AddressLike, amount: BigNumberish, status: BigNumberish, createdAt: BigNumberish, paidAt: BigNumberish}
+    export type PaymentStruct = {id: BigNumberish, merchant: AddressLike, customer: AddressLike, amount: BigNumberish, status: BigNumberish, createdAt: BigNumberish, paidAt: BigNumberish, expiresAt: BigNumberish, shippedAt: BigNumberish, claimableAt: BigNumberish, releasedAt: BigNumberish, refunded: BigNumberish, merchantNet: BigNumberish, feeBps: BigNumberish, description: string}
 
-    export type PaymentStructOutput = [id: bigint, merchant: string, customer: string, amount: bigint, status: bigint, createdAt: bigint, paidAt: bigint] & {id: bigint, merchant: string, customer: string, amount: bigint, status: bigint, createdAt: bigint, paidAt: bigint }
+    export type PaymentStructOutput = [id: bigint, merchant: string, customer: string, amount: bigint, status: bigint, createdAt: bigint, paidAt: bigint, expiresAt: bigint, shippedAt: bigint, claimableAt: bigint, releasedAt: bigint, refunded: bigint, merchantNet: bigint, feeBps: bigint, description: string] & {id: bigint, merchant: string, customer: string, amount: bigint, status: bigint, createdAt: bigint, paidAt: bigint, expiresAt: bigint, shippedAt: bigint, claimableAt: bigint, releasedAt: bigint, refunded: bigint, merchantNet: bigint, feeBps: bigint, description: string }
   
     }
 
   export interface PulsePaymentsInterface extends Interface {
-    getFunction(nameOrSignature: "createPayment" | "getMerchantPayments" | "getPayment" | "isRegistered" | "merchantNames" | "pay" | "refund" | "registerMerchant" | "token"): FunctionFragment;
+    getFunction(nameOrSignature: "MAX_DESCRIPTION" | "MAX_FEE_BPS" | "MAX_RELEASE_DELAY" | "MIN_RELEASE_DELAY" | "cancel" | "claimAfterTimeout" | "confirmDelivery" | "createPayment" | "feeBps" | "feeRecipient" | "getCustomerPayments" | "getMerchantPayments" | "getPayment" | "isRegistered" | "markShipped" | "merchantNames" | "openDispute" | "owner" | "pause" | "paused" | "pay" | "payWithPermit" | "paymentCount" | "refund" | "registerMerchant" | "releaseDelay" | "renounceOwnership" | "resolveDispute" | "setFee" | "setReleaseDelay" | "token" | "transferOwnership" | "unpause" | "updateMerchantName"): FunctionFragment;
 
-    getEvent(nameOrSignatureOrTopic: "MerchantRegistered" | "PaymentCreated" | "PaymentPaid" | "PaymentRefunded"): EventFragment;
+    getEvent(nameOrSignatureOrTopic: "DisputeOpened" | "DisputeResolved" | "FeeChanged" | "MerchantRegistered" | "MerchantRenamed" | "OwnershipTransferred" | "Paused" | "PaymentCancelled" | "PaymentCreated" | "PaymentPaid" | "PaymentRefunded" | "PaymentReleased" | "PaymentShipped" | "ReleaseDelayChanged" | "Unpaused"): EventFragment;
 
-    encodeFunctionData(functionFragment: 'createPayment', values: [BigNumberish]): string;
+    encodeFunctionData(functionFragment: 'MAX_DESCRIPTION', values?: undefined): string;
+encodeFunctionData(functionFragment: 'MAX_FEE_BPS', values?: undefined): string;
+encodeFunctionData(functionFragment: 'MAX_RELEASE_DELAY', values?: undefined): string;
+encodeFunctionData(functionFragment: 'MIN_RELEASE_DELAY', values?: undefined): string;
+encodeFunctionData(functionFragment: 'cancel', values: [BigNumberish]): string;
+encodeFunctionData(functionFragment: 'claimAfterTimeout', values: [BigNumberish]): string;
+encodeFunctionData(functionFragment: 'confirmDelivery', values: [BigNumberish]): string;
+encodeFunctionData(functionFragment: 'createPayment', values: [BigNumberish, string, BigNumberish]): string;
+encodeFunctionData(functionFragment: 'feeBps', values?: undefined): string;
+encodeFunctionData(functionFragment: 'feeRecipient', values?: undefined): string;
+encodeFunctionData(functionFragment: 'getCustomerPayments', values: [AddressLike]): string;
 encodeFunctionData(functionFragment: 'getMerchantPayments', values: [AddressLike]): string;
 encodeFunctionData(functionFragment: 'getPayment', values: [BigNumberish]): string;
 encodeFunctionData(functionFragment: 'isRegistered', values: [AddressLike]): string;
+encodeFunctionData(functionFragment: 'markShipped', values: [BigNumberish]): string;
 encodeFunctionData(functionFragment: 'merchantNames', values: [AddressLike]): string;
+encodeFunctionData(functionFragment: 'openDispute', values: [BigNumberish]): string;
+encodeFunctionData(functionFragment: 'owner', values?: undefined): string;
+encodeFunctionData(functionFragment: 'pause', values?: undefined): string;
+encodeFunctionData(functionFragment: 'paused', values?: undefined): string;
 encodeFunctionData(functionFragment: 'pay', values: [BigNumberish]): string;
-encodeFunctionData(functionFragment: 'refund', values: [BigNumberish]): string;
+encodeFunctionData(functionFragment: 'payWithPermit', values: [BigNumberish, BigNumberish, BigNumberish, BytesLike, BytesLike]): string;
+encodeFunctionData(functionFragment: 'paymentCount', values?: undefined): string;
+encodeFunctionData(functionFragment: 'refund', values: [BigNumberish, BigNumberish]): string;
 encodeFunctionData(functionFragment: 'registerMerchant', values: [string]): string;
+encodeFunctionData(functionFragment: 'releaseDelay', values?: undefined): string;
+encodeFunctionData(functionFragment: 'renounceOwnership', values?: undefined): string;
+encodeFunctionData(functionFragment: 'resolveDispute', values: [BigNumberish, boolean]): string;
+encodeFunctionData(functionFragment: 'setFee', values: [BigNumberish, AddressLike]): string;
+encodeFunctionData(functionFragment: 'setReleaseDelay', values: [BigNumberish]): string;
 encodeFunctionData(functionFragment: 'token', values?: undefined): string;
+encodeFunctionData(functionFragment: 'transferOwnership', values: [AddressLike]): string;
+encodeFunctionData(functionFragment: 'unpause', values?: undefined): string;
+encodeFunctionData(functionFragment: 'updateMerchantName', values: [string]): string;
 
-    decodeFunctionResult(functionFragment: 'createPayment', data: BytesLike): Result;
+    decodeFunctionResult(functionFragment: 'MAX_DESCRIPTION', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'MAX_FEE_BPS', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'MAX_RELEASE_DELAY', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'MIN_RELEASE_DELAY', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'cancel', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'claimAfterTimeout', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'confirmDelivery', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'createPayment', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'feeBps', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'feeRecipient', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'getCustomerPayments', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'getMerchantPayments', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'getPayment', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'isRegistered', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'markShipped', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'merchantNames', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'openDispute', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'owner', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'pause', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'paused', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'pay', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'payWithPermit', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'paymentCount', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'refund', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'registerMerchant', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'releaseDelay', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'renounceOwnership', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'resolveDispute', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'setFee', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'setReleaseDelay', data: BytesLike): Result;
 decodeFunctionResult(functionFragment: 'token', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'transferOwnership', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'unpause', data: BytesLike): Result;
+decodeFunctionResult(functionFragment: 'updateMerchantName', data: BytesLike): Result;
   }
 
   
+    export namespace DisputeOpenedEvent {
+      export type InputTuple = [id: BigNumberish, customer: AddressLike];
+      export type OutputTuple = [id: bigint, customer: string];
+      export interface OutputObject {id: bigint, customer: string }
+      export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
+      export type Filter = TypedDeferredTopicFilter<Event>
+      export type Log = TypedEventLog<Event>
+      export type LogDescription = TypedLogDescription<Event>
+    }
+
+  
+
+    export namespace DisputeResolvedEvent {
+      export type InputTuple = [id: BigNumberish, refundedToCustomer: boolean];
+      export type OutputTuple = [id: bigint, refundedToCustomer: boolean];
+      export interface OutputObject {id: bigint, refundedToCustomer: boolean }
+      export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
+      export type Filter = TypedDeferredTopicFilter<Event>
+      export type Log = TypedEventLog<Event>
+      export type LogDescription = TypedLogDescription<Event>
+    }
+
+  
+
+    export namespace FeeChangedEvent {
+      export type InputTuple = [feeBps: BigNumberish, recipient: AddressLike];
+      export type OutputTuple = [feeBps: bigint, recipient: string];
+      export interface OutputObject {feeBps: bigint, recipient: string }
+      export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
+      export type Filter = TypedDeferredTopicFilter<Event>
+      export type Log = TypedEventLog<Event>
+      export type LogDescription = TypedLogDescription<Event>
+    }
+
+  
+
     export namespace MerchantRegisteredEvent {
       export type InputTuple = [merchant: AddressLike, name: string];
       export type OutputTuple = [merchant: string, name: string];
       export interface OutputObject {merchant: string, name: string }
+      export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
+      export type Filter = TypedDeferredTopicFilter<Event>
+      export type Log = TypedEventLog<Event>
+      export type LogDescription = TypedLogDescription<Event>
+    }
+
+  
+
+    export namespace MerchantRenamedEvent {
+      export type InputTuple = [merchant: AddressLike, name: string];
+      export type OutputTuple = [merchant: string, name: string];
+      export interface OutputObject {merchant: string, name: string }
+      export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
+      export type Filter = TypedDeferredTopicFilter<Event>
+      export type Log = TypedEventLog<Event>
+      export type LogDescription = TypedLogDescription<Event>
+    }
+
+  
+
+    export namespace OwnershipTransferredEvent {
+      export type InputTuple = [previousOwner: AddressLike, newOwner: AddressLike];
+      export type OutputTuple = [previousOwner: string, newOwner: string];
+      export interface OutputObject {previousOwner: string, newOwner: string }
+      export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
+      export type Filter = TypedDeferredTopicFilter<Event>
+      export type Log = TypedEventLog<Event>
+      export type LogDescription = TypedLogDescription<Event>
+    }
+
+  
+
+    export namespace PausedEvent {
+      export type InputTuple = [account: AddressLike];
+      export type OutputTuple = [account: string];
+      export interface OutputObject {account: string }
+      export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
+      export type Filter = TypedDeferredTopicFilter<Event>
+      export type Log = TypedEventLog<Event>
+      export type LogDescription = TypedLogDescription<Event>
+    }
+
+  
+
+    export namespace PaymentCancelledEvent {
+      export type InputTuple = [id: BigNumberish];
+      export type OutputTuple = [id: bigint];
+      export interface OutputObject {id: bigint }
       export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
       export type Filter = TypedDeferredTopicFilter<Event>
       export type Log = TypedEventLog<Event>
@@ -87,6 +221,54 @@ decodeFunctionResult(functionFragment: 'token', data: BytesLike): Result;
 
   
 
+    export namespace PaymentReleasedEvent {
+      export type InputTuple = [id: BigNumberish, merchant: AddressLike, merchantAmount: BigNumberish, fee: BigNumberish];
+      export type OutputTuple = [id: bigint, merchant: string, merchantAmount: bigint, fee: bigint];
+      export interface OutputObject {id: bigint, merchant: string, merchantAmount: bigint, fee: bigint }
+      export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
+      export type Filter = TypedDeferredTopicFilter<Event>
+      export type Log = TypedEventLog<Event>
+      export type LogDescription = TypedLogDescription<Event>
+    }
+
+  
+
+    export namespace PaymentShippedEvent {
+      export type InputTuple = [id: BigNumberish, claimableAt: BigNumberish];
+      export type OutputTuple = [id: bigint, claimableAt: bigint];
+      export interface OutputObject {id: bigint, claimableAt: bigint }
+      export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
+      export type Filter = TypedDeferredTopicFilter<Event>
+      export type Log = TypedEventLog<Event>
+      export type LogDescription = TypedLogDescription<Event>
+    }
+
+  
+
+    export namespace ReleaseDelayChangedEvent {
+      export type InputTuple = [releaseDelay: BigNumberish];
+      export type OutputTuple = [releaseDelay: bigint];
+      export interface OutputObject {releaseDelay: bigint }
+      export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
+      export type Filter = TypedDeferredTopicFilter<Event>
+      export type Log = TypedEventLog<Event>
+      export type LogDescription = TypedLogDescription<Event>
+    }
+
+  
+
+    export namespace UnpausedEvent {
+      export type InputTuple = [account: AddressLike];
+      export type OutputTuple = [account: string];
+      export interface OutputObject {account: string }
+      export type Event = TypedContractEvent<InputTuple, OutputTuple, OutputObject>
+      export type Filter = TypedDeferredTopicFilter<Event>
+      export type Log = TypedEventLog<Event>
+      export type LogDescription = TypedLogDescription<Event>
+    }
+
+  
+
   export interface PulsePayments extends BaseContract {
     
     connect(runner?: ContractRunner | null): PulsePayments;
@@ -121,10 +303,90 @@ decodeFunctionResult(functionFragment: 'token', data: BytesLike): Result;
 
     
     
+    MAX_DESCRIPTION: TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >
+    
+
+    
+    MAX_FEE_BPS: TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >
+    
+
+    
+    MAX_RELEASE_DELAY: TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >
+    
+
+    
+    MIN_RELEASE_DELAY: TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >
+    
+
+    
+    cancel: TypedContractMethod<
+      [id: BigNumberish, ],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
+    claimAfterTimeout: TypedContractMethod<
+      [id: BigNumberish, ],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
+    confirmDelivery: TypedContractMethod<
+      [id: BigNumberish, ],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
     createPayment: TypedContractMethod<
-      [amount: BigNumberish, ],
+      [amount: BigNumberish, description: string, expiresIn: BigNumberish, ],
       [bigint],
       'nonpayable'
+    >
+    
+
+    
+    feeBps: TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >
+    
+
+    
+    feeRecipient: TypedContractMethod<
+      [],
+      [string],
+      'view'
+    >
+    
+
+    
+    getCustomerPayments: TypedContractMethod<
+      [customer: AddressLike, ],
+      [bigint[]],
+      'view'
     >
     
 
@@ -153,9 +415,49 @@ decodeFunctionResult(functionFragment: 'token', data: BytesLike): Result;
     
 
     
+    markShipped: TypedContractMethod<
+      [id: BigNumberish, ],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
     merchantNames: TypedContractMethod<
       [arg0: AddressLike, ],
       [string],
+      'view'
+    >
+    
+
+    
+    openDispute: TypedContractMethod<
+      [id: BigNumberish, ],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
+    owner: TypedContractMethod<
+      [],
+      [string],
+      'view'
+    >
+    
+
+    
+    pause: TypedContractMethod<
+      [],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
+    paused: TypedContractMethod<
+      [],
+      [boolean],
       'view'
     >
     
@@ -169,8 +471,24 @@ decodeFunctionResult(functionFragment: 'token', data: BytesLike): Result;
     
 
     
+    payWithPermit: TypedContractMethod<
+      [id: BigNumberish, deadline: BigNumberish, v: BigNumberish, r: BytesLike, s: BytesLike, ],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
+    paymentCount: TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >
+    
+
+    
     refund: TypedContractMethod<
-      [id: BigNumberish, ],
+      [id: BigNumberish, amount: BigNumberish, ],
       [void],
       'nonpayable'
     >
@@ -185,6 +503,46 @@ decodeFunctionResult(functionFragment: 'token', data: BytesLike): Result;
     
 
     
+    releaseDelay: TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >
+    
+
+    
+    renounceOwnership: TypedContractMethod<
+      [],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
+    resolveDispute: TypedContractMethod<
+      [id: BigNumberish, refundCustomer: boolean, ],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
+    setFee: TypedContractMethod<
+      [newFeeBps: BigNumberish, recipient: AddressLike, ],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
+    setReleaseDelay: TypedContractMethod<
+      [newDelay: BigNumberish, ],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
     token: TypedContractMethod<
       [],
       [string],
@@ -192,13 +550,87 @@ decodeFunctionResult(functionFragment: 'token', data: BytesLike): Result;
     >
     
 
+    
+    transferOwnership: TypedContractMethod<
+      [newOwner: AddressLike, ],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
+    unpause: TypedContractMethod<
+      [],
+      [void],
+      'nonpayable'
+    >
+    
+
+    
+    updateMerchantName: TypedContractMethod<
+      [name: string, ],
+      [void],
+      'nonpayable'
+    >
+    
+
 
     getFunction<T extends ContractMethod = ContractMethod>(key: string | FunctionFragment): T;
 
-    getFunction(nameOrSignature: 'createPayment'): TypedContractMethod<
-      [amount: BigNumberish, ],
+    getFunction(nameOrSignature: 'MAX_DESCRIPTION'): TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >;
+getFunction(nameOrSignature: 'MAX_FEE_BPS'): TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >;
+getFunction(nameOrSignature: 'MAX_RELEASE_DELAY'): TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >;
+getFunction(nameOrSignature: 'MIN_RELEASE_DELAY'): TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >;
+getFunction(nameOrSignature: 'cancel'): TypedContractMethod<
+      [id: BigNumberish, ],
+      [void],
+      'nonpayable'
+    >;
+getFunction(nameOrSignature: 'claimAfterTimeout'): TypedContractMethod<
+      [id: BigNumberish, ],
+      [void],
+      'nonpayable'
+    >;
+getFunction(nameOrSignature: 'confirmDelivery'): TypedContractMethod<
+      [id: BigNumberish, ],
+      [void],
+      'nonpayable'
+    >;
+getFunction(nameOrSignature: 'createPayment'): TypedContractMethod<
+      [amount: BigNumberish, description: string, expiresIn: BigNumberish, ],
       [bigint],
       'nonpayable'
+    >;
+getFunction(nameOrSignature: 'feeBps'): TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >;
+getFunction(nameOrSignature: 'feeRecipient'): TypedContractMethod<
+      [],
+      [string],
+      'view'
+    >;
+getFunction(nameOrSignature: 'getCustomerPayments'): TypedContractMethod<
+      [customer: AddressLike, ],
+      [bigint[]],
+      'view'
     >;
 getFunction(nameOrSignature: 'getMerchantPayments'): TypedContractMethod<
       [merchant: AddressLike, ],
@@ -215,9 +647,34 @@ getFunction(nameOrSignature: 'isRegistered'): TypedContractMethod<
       [boolean],
       'view'
     >;
+getFunction(nameOrSignature: 'markShipped'): TypedContractMethod<
+      [id: BigNumberish, ],
+      [void],
+      'nonpayable'
+    >;
 getFunction(nameOrSignature: 'merchantNames'): TypedContractMethod<
       [arg0: AddressLike, ],
       [string],
+      'view'
+    >;
+getFunction(nameOrSignature: 'openDispute'): TypedContractMethod<
+      [id: BigNumberish, ],
+      [void],
+      'nonpayable'
+    >;
+getFunction(nameOrSignature: 'owner'): TypedContractMethod<
+      [],
+      [string],
+      'view'
+    >;
+getFunction(nameOrSignature: 'pause'): TypedContractMethod<
+      [],
+      [void],
+      'nonpayable'
+    >;
+getFunction(nameOrSignature: 'paused'): TypedContractMethod<
+      [],
+      [boolean],
       'view'
     >;
 getFunction(nameOrSignature: 'pay'): TypedContractMethod<
@@ -225,8 +682,18 @@ getFunction(nameOrSignature: 'pay'): TypedContractMethod<
       [void],
       'nonpayable'
     >;
+getFunction(nameOrSignature: 'payWithPermit'): TypedContractMethod<
+      [id: BigNumberish, deadline: BigNumberish, v: BigNumberish, r: BytesLike, s: BytesLike, ],
+      [void],
+      'nonpayable'
+    >;
+getFunction(nameOrSignature: 'paymentCount'): TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >;
 getFunction(nameOrSignature: 'refund'): TypedContractMethod<
-      [id: BigNumberish, ],
+      [id: BigNumberish, amount: BigNumberish, ],
       [void],
       'nonpayable'
     >;
@@ -235,21 +702,100 @@ getFunction(nameOrSignature: 'registerMerchant'): TypedContractMethod<
       [void],
       'nonpayable'
     >;
+getFunction(nameOrSignature: 'releaseDelay'): TypedContractMethod<
+      [],
+      [bigint],
+      'view'
+    >;
+getFunction(nameOrSignature: 'renounceOwnership'): TypedContractMethod<
+      [],
+      [void],
+      'nonpayable'
+    >;
+getFunction(nameOrSignature: 'resolveDispute'): TypedContractMethod<
+      [id: BigNumberish, refundCustomer: boolean, ],
+      [void],
+      'nonpayable'
+    >;
+getFunction(nameOrSignature: 'setFee'): TypedContractMethod<
+      [newFeeBps: BigNumberish, recipient: AddressLike, ],
+      [void],
+      'nonpayable'
+    >;
+getFunction(nameOrSignature: 'setReleaseDelay'): TypedContractMethod<
+      [newDelay: BigNumberish, ],
+      [void],
+      'nonpayable'
+    >;
 getFunction(nameOrSignature: 'token'): TypedContractMethod<
       [],
       [string],
       'view'
     >;
+getFunction(nameOrSignature: 'transferOwnership'): TypedContractMethod<
+      [newOwner: AddressLike, ],
+      [void],
+      'nonpayable'
+    >;
+getFunction(nameOrSignature: 'unpause'): TypedContractMethod<
+      [],
+      [void],
+      'nonpayable'
+    >;
+getFunction(nameOrSignature: 'updateMerchantName'): TypedContractMethod<
+      [name: string, ],
+      [void],
+      'nonpayable'
+    >;
 
-    getEvent(key: 'MerchantRegistered'): TypedContractEvent<MerchantRegisteredEvent.InputTuple, MerchantRegisteredEvent.OutputTuple, MerchantRegisteredEvent.OutputObject>;
+    getEvent(key: 'DisputeOpened'): TypedContractEvent<DisputeOpenedEvent.InputTuple, DisputeOpenedEvent.OutputTuple, DisputeOpenedEvent.OutputObject>;
+getEvent(key: 'DisputeResolved'): TypedContractEvent<DisputeResolvedEvent.InputTuple, DisputeResolvedEvent.OutputTuple, DisputeResolvedEvent.OutputObject>;
+getEvent(key: 'FeeChanged'): TypedContractEvent<FeeChangedEvent.InputTuple, FeeChangedEvent.OutputTuple, FeeChangedEvent.OutputObject>;
+getEvent(key: 'MerchantRegistered'): TypedContractEvent<MerchantRegisteredEvent.InputTuple, MerchantRegisteredEvent.OutputTuple, MerchantRegisteredEvent.OutputObject>;
+getEvent(key: 'MerchantRenamed'): TypedContractEvent<MerchantRenamedEvent.InputTuple, MerchantRenamedEvent.OutputTuple, MerchantRenamedEvent.OutputObject>;
+getEvent(key: 'OwnershipTransferred'): TypedContractEvent<OwnershipTransferredEvent.InputTuple, OwnershipTransferredEvent.OutputTuple, OwnershipTransferredEvent.OutputObject>;
+getEvent(key: 'Paused'): TypedContractEvent<PausedEvent.InputTuple, PausedEvent.OutputTuple, PausedEvent.OutputObject>;
+getEvent(key: 'PaymentCancelled'): TypedContractEvent<PaymentCancelledEvent.InputTuple, PaymentCancelledEvent.OutputTuple, PaymentCancelledEvent.OutputObject>;
 getEvent(key: 'PaymentCreated'): TypedContractEvent<PaymentCreatedEvent.InputTuple, PaymentCreatedEvent.OutputTuple, PaymentCreatedEvent.OutputObject>;
 getEvent(key: 'PaymentPaid'): TypedContractEvent<PaymentPaidEvent.InputTuple, PaymentPaidEvent.OutputTuple, PaymentPaidEvent.OutputObject>;
 getEvent(key: 'PaymentRefunded'): TypedContractEvent<PaymentRefundedEvent.InputTuple, PaymentRefundedEvent.OutputTuple, PaymentRefundedEvent.OutputObject>;
+getEvent(key: 'PaymentReleased'): TypedContractEvent<PaymentReleasedEvent.InputTuple, PaymentReleasedEvent.OutputTuple, PaymentReleasedEvent.OutputObject>;
+getEvent(key: 'PaymentShipped'): TypedContractEvent<PaymentShippedEvent.InputTuple, PaymentShippedEvent.OutputTuple, PaymentShippedEvent.OutputObject>;
+getEvent(key: 'ReleaseDelayChanged'): TypedContractEvent<ReleaseDelayChangedEvent.InputTuple, ReleaseDelayChangedEvent.OutputTuple, ReleaseDelayChangedEvent.OutputObject>;
+getEvent(key: 'Unpaused'): TypedContractEvent<UnpausedEvent.InputTuple, UnpausedEvent.OutputTuple, UnpausedEvent.OutputObject>;
 
     filters: {
       
+      'DisputeOpened(uint256,address)': TypedContractEvent<DisputeOpenedEvent.InputTuple, DisputeOpenedEvent.OutputTuple, DisputeOpenedEvent.OutputObject>;
+      DisputeOpened: TypedContractEvent<DisputeOpenedEvent.InputTuple, DisputeOpenedEvent.OutputTuple, DisputeOpenedEvent.OutputObject>;
+    
+
+      'DisputeResolved(uint256,bool)': TypedContractEvent<DisputeResolvedEvent.InputTuple, DisputeResolvedEvent.OutputTuple, DisputeResolvedEvent.OutputObject>;
+      DisputeResolved: TypedContractEvent<DisputeResolvedEvent.InputTuple, DisputeResolvedEvent.OutputTuple, DisputeResolvedEvent.OutputObject>;
+    
+
+      'FeeChanged(uint256,address)': TypedContractEvent<FeeChangedEvent.InputTuple, FeeChangedEvent.OutputTuple, FeeChangedEvent.OutputObject>;
+      FeeChanged: TypedContractEvent<FeeChangedEvent.InputTuple, FeeChangedEvent.OutputTuple, FeeChangedEvent.OutputObject>;
+    
+
       'MerchantRegistered(address,string)': TypedContractEvent<MerchantRegisteredEvent.InputTuple, MerchantRegisteredEvent.OutputTuple, MerchantRegisteredEvent.OutputObject>;
       MerchantRegistered: TypedContractEvent<MerchantRegisteredEvent.InputTuple, MerchantRegisteredEvent.OutputTuple, MerchantRegisteredEvent.OutputObject>;
+    
+
+      'MerchantRenamed(address,string)': TypedContractEvent<MerchantRenamedEvent.InputTuple, MerchantRenamedEvent.OutputTuple, MerchantRenamedEvent.OutputObject>;
+      MerchantRenamed: TypedContractEvent<MerchantRenamedEvent.InputTuple, MerchantRenamedEvent.OutputTuple, MerchantRenamedEvent.OutputObject>;
+    
+
+      'OwnershipTransferred(address,address)': TypedContractEvent<OwnershipTransferredEvent.InputTuple, OwnershipTransferredEvent.OutputTuple, OwnershipTransferredEvent.OutputObject>;
+      OwnershipTransferred: TypedContractEvent<OwnershipTransferredEvent.InputTuple, OwnershipTransferredEvent.OutputTuple, OwnershipTransferredEvent.OutputObject>;
+    
+
+      'Paused(address)': TypedContractEvent<PausedEvent.InputTuple, PausedEvent.OutputTuple, PausedEvent.OutputObject>;
+      Paused: TypedContractEvent<PausedEvent.InputTuple, PausedEvent.OutputTuple, PausedEvent.OutputObject>;
+    
+
+      'PaymentCancelled(uint256)': TypedContractEvent<PaymentCancelledEvent.InputTuple, PaymentCancelledEvent.OutputTuple, PaymentCancelledEvent.OutputObject>;
+      PaymentCancelled: TypedContractEvent<PaymentCancelledEvent.InputTuple, PaymentCancelledEvent.OutputTuple, PaymentCancelledEvent.OutputObject>;
     
 
       'PaymentCreated(uint256,address,uint256)': TypedContractEvent<PaymentCreatedEvent.InputTuple, PaymentCreatedEvent.OutputTuple, PaymentCreatedEvent.OutputObject>;
@@ -262,6 +808,22 @@ getEvent(key: 'PaymentRefunded'): TypedContractEvent<PaymentRefundedEvent.InputT
 
       'PaymentRefunded(uint256,address,uint256)': TypedContractEvent<PaymentRefundedEvent.InputTuple, PaymentRefundedEvent.OutputTuple, PaymentRefundedEvent.OutputObject>;
       PaymentRefunded: TypedContractEvent<PaymentRefundedEvent.InputTuple, PaymentRefundedEvent.OutputTuple, PaymentRefundedEvent.OutputObject>;
+    
+
+      'PaymentReleased(uint256,address,uint256,uint256)': TypedContractEvent<PaymentReleasedEvent.InputTuple, PaymentReleasedEvent.OutputTuple, PaymentReleasedEvent.OutputObject>;
+      PaymentReleased: TypedContractEvent<PaymentReleasedEvent.InputTuple, PaymentReleasedEvent.OutputTuple, PaymentReleasedEvent.OutputObject>;
+    
+
+      'PaymentShipped(uint256,uint256)': TypedContractEvent<PaymentShippedEvent.InputTuple, PaymentShippedEvent.OutputTuple, PaymentShippedEvent.OutputObject>;
+      PaymentShipped: TypedContractEvent<PaymentShippedEvent.InputTuple, PaymentShippedEvent.OutputTuple, PaymentShippedEvent.OutputObject>;
+    
+
+      'ReleaseDelayChanged(uint256)': TypedContractEvent<ReleaseDelayChangedEvent.InputTuple, ReleaseDelayChangedEvent.OutputTuple, ReleaseDelayChangedEvent.OutputObject>;
+      ReleaseDelayChanged: TypedContractEvent<ReleaseDelayChangedEvent.InputTuple, ReleaseDelayChangedEvent.OutputTuple, ReleaseDelayChangedEvent.OutputObject>;
+    
+
+      'Unpaused(address)': TypedContractEvent<UnpausedEvent.InputTuple, UnpausedEvent.OutputTuple, UnpausedEvent.OutputObject>;
+      Unpaused: TypedContractEvent<UnpausedEvent.InputTuple, UnpausedEvent.OutputTuple, UnpausedEvent.OutputObject>;
     
     };
   }

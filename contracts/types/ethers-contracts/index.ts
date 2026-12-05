@@ -4,5 +4,5 @@
 export type { PulsePayments } from './PulsePayments.js';
 export type { PulseUSD } from './PulseUSD.js';
 export * as factories from './factories/index.js';
-export { PulseUSD__factory } from './factories/PulseUSD__factory.js';
 export { PulsePayments__factory } from './factories/PulsePayments__factory.js';
+export { PulseUSD__factory } from './factories/PulseUSD__factory.js';
